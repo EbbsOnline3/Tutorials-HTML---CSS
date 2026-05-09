@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Transform</title>
+
+    <style>
+        *{
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        .container{
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+            width: 100%;
+            background-color: #333;
+            height: 100vh;
+            grid-auto-rows: minmax(30px, auto);
+            padding: 10px;
+            justify-items: start;
+            align-items: center;
+            overflow-y: auto;
+        }
+        .square{
+            width: 70px;
+            height: 70px;
+            border-radius: 10px;
+            background-color: tomato;
+            cursor: pointer;
+            transition: 0.2s ease-in-out;
+        }
+
+        .square:nth-child(1):hover {
+            transform: translateX(20px);
+            /* moves the element 20px to the right */
+        }
+
+
+        .square:nth-child(2):hover {
+            transform: translateY(20px);
+            /* moves the element 20px down */
+        }
+
+
+        .square:nth-child(3):hover {
+            transform: translate3d(20px, 20px, 20px);
+            /* moves the element 20px to the right, down, and towards the viewer */
+        }
+
+
+        .square:nth-child(4):hover {
+            transform: scale(2);
+            /* doubles the size of the element */
+        }
+
+
+
+        .square:nth-child(5):hover {
+            transform: rotate(300deg);
+            /* rotates the element 300 degrees */
+        }
+
+
+        .square:nth-child(6):hover {
+            transform: skew(30deg, 20deg);
+            /* skews the element 30 degrees along the X-axis and 20 degrees along the Y-axis */
+        }
+
+
+
+        .square:nth-child(7):hover {
+            transform: skewX(30deg);
+            /* skews the element 30 degrees along the X-axis */
+        }
+
+
+        .square:nth-child(8):hover {
+            transform: skewY(20deg);
+            /* skews the element 20 degrees along the Y-axis */
+        }
+
+
+        .square:nth-child(9):hover {
+            transform: matrix(
+                1, 0.5,
+                0.5, 1,
+                20, 20
+            );
+            /* applies a 2D transformation matrix in the form of matrix(a, b, c, d, e, f) where a is the scale on the X-axis, b is the scale on the Y-axis, c is the skew on the X-axis, d is the scale on the Y-axis, e is the translation on the X-axis, and f is the translation on the Y-axis */
+        }
+
+
+
+        .square:nth-child(10):hover {
+            transform: translateX(10px) rotate(20deg) scale(1.2);
+            /* moves the element 10px to the right, rotates it 20 degrees, and scales it to 120% of its original size */
+        }
+
+
+
+        .square:nth-child(11):hover {
+            transform: scale(0.5) rotate(45deg) translateY(50px);
+            /* scales the element to 50% of its original size, rotates it 45 degrees, and moves it 50px down */
+        }
+
+
+
+        .square:nth-child(12):hover {
+            transform: translateX(20px) scale(0.9);
+            /* moves the element 20px to the right and scales it to 90% of its original size */
+        }
+
+        
+    </style>
+</head>
+<body>
+    <div class="container">
+
+        <div class="square"></div>
+        <div class="square"></div>
+        <div class="square"></div>
+        <div class="square"></div>
+        <div class="square"></div>
+        <div class="square"></div>
+        <div class="square"></div>
+        <div class="square"></div>
+        <div class="square"></div>
+        <div class="square"></div>
+        <div class="square"></div>
+        <div class="square"></div>
+    </div>
+</body>
+</html>

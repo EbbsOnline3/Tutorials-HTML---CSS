@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=Ebenezer_Ekuful1, initial-scale=1.0">
+  <title>Document</title>
+  <style>
+    *{
+      font-family: 'Courier New', Courier, monospace;
+      margin: 0;
+      padding: 0;
+    }
+    body{
+      background-color: black;
+      color: white;
+    }
+    
+    .top-content{
+      height: 100dvh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+    }
+
+    .top-content h1{
+      font-size: 60px;
+      text-align: center;
+    }
+
+    .sub{
+      color: white;
+      background-color: rgb(163, 2, 2);
+      outline: none;
+      border: 2px solid white;
+      padding: 15px 20px;
+      font-size: 25px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: .3s ease-in-out;
+      border-radius: 5px;
+    }
+
+    .sub:hover{
+      background-color: rgb(245, 12, 12);
+      transform: scale(0.98);
+      border-radius: 15px;
+      transition: .3 ease-out;
+    }
+
+    .box{
+      width: 100px;
+      height: 100px;
+      background-color: gold;
+      margin: 20px;
+      display: inline-block;
+      animation-name: fade-in;
+      animation-timeline: scroll();
+      animation-range: entry 0% cover 100dvh;
+    }
+
+    @keyframes fade-in{
+      from{
+        transform: translateX(-200px) scale(0);
+        opacity: 0;
+      }
+      to{
+        transform: translateX(0px) scale(1);
+        opacity: 1;
+      }
+    }
+
+    .box-c{
+      height: 150dvh;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-around;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="top-content">
+      <h1>Welcome to CODE_YOUR_WAY</h1>
+      <button class="sub">Subacribe</button>
+    </div>
+
+    <div class="box-c">
+      <div class="box"></div>
+      <div class="box"></div>
+      <div class="box"></div>
+      <div class="box"></div>
+      <div class="box"></div>
+      <div class="box"></div>
+      <div class="box"></div>
+      <div class="box"></div>
+      <div class="box"></div>
+      <div class="box"></div>
+    </div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wall Clock</title>
+
+    <style>
+        *{
+            margin: 0;
+            padding: 0;
+            font-family: 'Courier New', Courier, monospace;
+            box-sizing: border-box;
+        }
+
+        body{
+            background-color: black;
+            color: white;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100dvh;
+            background-image: url(./images/pexels-veeterzy-303383.jpg);
+            background-repeat: no-repeat;
+            background-size: cover;
+        }
+
+        .clock-body{
+            border: 2px solid white;
+            width: 300px;
+            height: 300px;
+            border-radius: 50%;
+            padding: 3px;
+            position: relative;
+            backdrop-filter: blur(5px);
+        }
+
+        .main-hands{
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: inherit;
+            position: relative;
+            transform-origin: center;
+            top: 30%;
+        }
+
+        .second-hand, .minute-hand, .hour-hand{
+            width: 10px;
+            height: 100px;
+            border: 2px solid white;
+            position: absolute;
+            transform-origin: 50% 90%;
+            position: absolute;
+        }
+
+        .hour-hand{
+            height: 90px;
+            z-index: 200;
+            border-radius: 0 10px ;
+            border-color: brown;
+            animation: hour-hand 3600s ease infinite;
+        }
+        .minute-hand{
+            height: 120px;
+            border-radius: 10px ;
+            z-index: 1000;
+            animation: minute-hand 60s ease infinite forwards;
+        }
+        .second-hand{
+            height: 120px;
+            width: 1px;
+            border-radius: 10px ;
+            z-index: 1000;
+            animation: minute-hand 60s ease infinite forwards;
+        }
+
+        /* @keyframes minute-hand {
+            0% {
+            transform: rotate(0deg);
+            }
+            100% {
+            transform: rotate(360deg);
+            }
+        }
+
+        @keyframes hour-hand {
+            0% {
+            transform: rotate(0deg);
+            }
+            100% {
+            transform: rotate(360deg);
+            }
+        } */
+
+        .minute{
+            display: flex;
+            font-size: 20px;
+            color: rgb(159, 159, 228);
+            font-weight: bold;
+            justify-content: center;
+            align-items: flex-end;
+        }
+
+        
+
+        .clock-body > div {
+        position: absolute;
+        top: 50;
+        left: 50%;
+        width: 2px;
+        height: 20px;
+        background: white;
+        transform-origin: center 145px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="clock-body">
+            <div class="main-hands">
+                <div class="second-hand"></div>
+                <div class="minute-hand"></div>
+                <div class="hour-hand"></div>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        const seconds = document.querySelector('.seconds');
+        const clockBody = document.querySelector('.clock-body');
+        const second = document.querySelector('.second-hand');
+        const minute = document.querySelector('.minute-hand');
+        const hour = document.querySelector('.hour-hand');
+
+        for (let i = 0; i < 60; i++) {
+        const tick = document.createElement('div');
+        tick.style.transform =
+            `rotate(${i * 6}deg)`;
+            tick.style.zIndex = '-2'
+            if (i % 5 === 0){
+                tick.style.height = '35px'
+                tick.style.background = '#9f9fe4'
+                tick.textContent = String(i/5)
+                tick.classList.add('minute')
+            }
+        clockBody.appendChild(tick);
+        }
+
+        function secondMove(){
+            setInterval(()=>{
+            const date = new Date();
+            const rotation = date.getSeconds() * 6;
+            second.style.transform = `rotate(${rotation}deg)`;
+            }, 1000)
+        }
+        function minuteMove(){
+            setInterval(()=>{
+            const date = new Date();
+            const rotation = date.getMinutes() * 6 + (date.getSeconds() / 60) * 6;
+            minute.style.transform = `rotate(${rotation}deg)`;
+            }, 1000)
+        }
+        
+        function hourMove(){
+            setInterval(()=>{
+                const date = new Date();
+                const hourRotation = (date.getHours() % 12) * 30 + (date.getMinutes() / 60) * 30 + (date.getSeconds() / 3600) * 30;
+                console.log(hourRotation)
+                hour.style.transform = `rotate(${hourRotation}deg)`;
+            }, 1000) // Update every second
+        }
+
+        secondMove()
+        minuteMove();
+        hourMove();
+
+    </script>
+</body>
+</html>

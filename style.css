@@ -1,0 +1,62 @@
+*{
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body{
+  background-color: #333;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100dvh;
+}
+
+.box{
+  width: 250px;
+  height: 210px;
+  background-color: gold;
+  anchor-name: --box;
+  transition: .4s;
+}
+
+.box > img{
+  width: inherit;
+  width: 250px;
+  height: 210px;
+  background-color: gold;
+  anchor-name: --box;
+  transition: .4s;
+}
+
+.box::before{
+  content: '👍🏽';
+  width: 80px;
+  height: 80px;
+  background-color: blue;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border-radius: 50%;
+  position: absolute;
+  position-anchor: --box;
+  position-area: top right;
+  transform: translate(-50%, 50%);
+  scale: 0;
+}
+
+.box:hover{
+  corner-top-right-shape: scoop;
+  border-radius: 0 50px 0 0;
+  transition: .4s;
+}
+.box img:hover{
+  corner-top-right-shape: scoop;
+  border-radius: 0 50px 0 0;
+  transition: .4s;
+}
+
+.box:hover::before{
+  scale: 1;
+  transition: .4s;
+}

@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dialog</title>
+
+    <style>
+        dialog{
+            border-radius: 20px;
+            outline: none;
+            border: none;
+            padding: 2rem;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.65);
+
+            &::backdrop{
+                background: rgba(37, 85, 59, 0.5);
+                backdrop-filter: blur(5px);
+            }
+        }
+    </style>
+</head>
+<body>
+    <button>Show Dialog</button>
+
+    <dialog closedby="any">
+        <h1>I am a dialog!</h1>
+        <button class="close">Close</button>
+    </dialog>
+
+    <script>
+        const dialog = document.querySelector("dialog")
+        const button = document.querySelector("button")
+        const closeBtn = document.querySelector(".close")
+        
+        button.addEventListener("click", ()=>{
+            dialog.showModal()
+        })
+        closeBtn.addEventListener("click", ()=>{
+            dialog.close()
+        })
+
+    </script>
+</body>
+</html>

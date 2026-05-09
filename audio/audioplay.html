@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Audio</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <div class="interface">
+            <div class="audio-banner">
+                <!-- <img src="../images/pexels-jplenio-design.jpg" id="song-img" alt="audio image"> -->
+                <!-- placed in by JS -->
+            </div>
+            <div class="audio-controls">
+                <div class="audio-bar-duration">
+                    <div class="roller">
+                        <img src="../images/—Pngtree—vinyl music disc_5614286.png" alt="music disc" class="roller-img" id="roller-disc">
+                        <input type="range" min="0" value="0" max="100" class="progressSlider" name="audio bar" id="audio-duration" aria-label="audio bar">
+                    </div>
+                    <span id="sliderValue">Auto play</span>
+                </div>
+                <div class="controls">
+                    <div class="shuffle btn">
+                        <i class="fa-solid fa-shuffle"></i>
+                    </div>
+                    <div class="previous btn">
+                        <i class="fa-solid fa-backward"></i>
+                    </div>
+                    <div class="play btn">
+                        <i class="fa-solid fa-play"></i>
+                    </div>
+                    <div class="next btn">
+                        <i class="fa-solid fa-forward"></i>
+                    </div>
+                    <div class="loop btn">
+                        <i class="fa-solid fa-sync"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="audio-list">
+            <!-- added via JS -->
+             <h2>Music Selection</h2>
+             <div class="audio-list-box"></div>
+        </div>
+    </div>
+
+    <script type="module" src="script.js"></script>
+    <!-- <script type="module" src="music.js"></script> -->
+</body>
+</html>

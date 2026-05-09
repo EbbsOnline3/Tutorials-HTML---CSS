@@ -1,0 +1,218 @@
+*{
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root{
+  --text-color: white;
+  --nav-color: #ffc445;
+  --primary-color: #bb8f00;
+  --nav-text: whitesmoke;
+}
+
+body{
+  height: 100dvh;
+  background-color: #000000;
+  color: var(--text-color);
+}
+
+.container img{
+  width: 300px;
+}
+
+nav{
+  width: 100%;
+  height: 60px;
+  border-bottom: 2px solid #ffc445;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 5px;
+}
+
+nav::after{
+  content: "";
+  position: absolute;
+  display: block;
+  width: 0px;
+  height: 0px;
+  background-color: #bb8f00;
+  top: 60px;
+  right: 0;
+  anchor-name: --bars;
+}
+
+.logo{
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  justify-content: center;
+}
+
+.logo img{
+  width: 60px;
+  filter: grayscale();
+  filter: drop-shadow(2px 2px 2px #ff4568);
+}
+
+.logo p{
+  font-weight: bold;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  letter-spacing: 10px;
+}
+
+.right-contents{
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+  align-items: center;
+}
+
+.menu-contents{
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.menu-contents ul{
+  display: flex;
+  gap: 5px;
+  list-style-type: none;
+}
+
+.menu-contents li{
+  padding: 5px;
+
+}
+
+.menu-contents li a{
+  color: var(--nav-text);
+  text-decoration: none;
+  font-weight: bold;
+  display: block;
+  width: 100%;
+  padding: 5px 2px;
+  transition: .3s;
+}
+.menu-contents li a.active{
+  background-color: var(--nav-color);
+}
+.menu-contents li a:hover{
+  background-color: var(--nav-color);
+  transition: .3s;
+}
+
+.fa-bars{
+  
+}
+
+.fa-bars, .fa-x{
+  font-size: 30px;
+  cursor: pointer;
+  display: none;
+  color: var(--text-color);
+}
+
+
+.profile{
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+  align-items: center;
+}
+
+.profile .profile-picture{
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  cursor: pointer;
+}
+
+.profile .profile-text{
+  cursor: pointer;
+  font-weight: bold;
+}
+
+@media all and (max-width :850px){
+  .logo-text{
+    letter-spacing: 3px;
+  }
+
+
+}
+
+
+@media all and (max-width :800px) {
+  .logo .logo-text{
+    letter-spacing: 5px;
+  }
+  .menu-contents{
+    display: none;
+  }
+
+  dialog{
+    width: 300px;
+    padding: 10px;
+    text-align: center;
+    background-color: black;
+    /* transform: translateX(100%); */
+    position-anchor: --bars;
+    position-area: left bottom;
+    right: anchor(right);
+    bottom: anchor(top);
+    box-shadow: -2px 2px 14px var(--nav-color);
+    height: 100dvh;
+  }
+
+  dialog::backdrop{
+    background-color: rgba(0, 0, 0, 0.5);
+  }
+
+  dialog ul{
+    width: 100%;
+    border: 2px solid;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    margin-top: 50px;
+  }
+  dialog ul li{
+    width: 100%;
+  }
+  dialog ul li a{
+    width: 100%;
+    line-height: 50px;
+    color: var(--text-color);
+    font-weight: bold;
+    font-size: large;
+    text-decoration: none;
+    display: block;
+    border-radius: 5px;
+    transition: .3s;
+  }
+
+  dialog li a.active{
+  background-color: var(--nav-color);
+}
+.menu-contents li a:hover{
+  background-color: var(--nav-color);
+}
+  
+  dialog ul li a:hover{
+    /* background-color: rgb(25, 41, 134); */
+    background-color: var(--nav-color);
+    transition: .3s;
+  }
+
+  .fa-bars, .fa-x{
+    display: flex;
+  }
+
+  .fa-x{
+    position: absolute;
+    right: 0;
+    top: 10px;
+  }
+}

@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Psuedo</title>
+
+    <style>
+        *{
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            list-style: none;
+            font-family: 'Courier New', Courier, monospace;
+        }
+
+        body{
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100dvh;
+            background-color: black;
+            color: whitesmoke;
+        }
+
+        div > ul {
+            display: flex;
+            justify-content: center;
+            align-content: center;
+            gap: 30px;
+        }
+
+        ul > li{
+            font-size: 22px;
+            font-weight: 600;
+        }
+
+        li::before{
+            content: '';
+            width: 0px;
+            height: 2px;
+            background-color: brown;
+            display: block;
+            transition: .3s cubic-bezier(0.165, 0.84, 0.44, 1);
+        }
+        li::after{
+            content: '';
+            width: 0px;
+            height: 2px;
+            background-color: brown;
+            display: block;
+            transition: .3s cubic-bezier(1, 0, 0, 1);
+        }
+
+        li:hover::before{
+            width: 100%;
+            transition: .3s cubic-bezier(1, 0, 0, 1);
+        }
+        li:hover::after{
+            width: 100%;
+            transition: .3s cubic-bezier(0.165, 0.84, 0.44, 1);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <ul>
+            <li>Home</li>
+            <li>Profile</li>
+            <li>Contact</li>
+            <li>Services</li>
+        </ul>
+    </div>
+</body>
+</html>

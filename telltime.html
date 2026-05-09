@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tell The Time</title>
+
+    <style>
+        *{
+            margin: 0;
+            padding: 0;
+            font-family: 'Courier New', Courier, monospace;
+            box-sizing: border-box;
+        }
+
+        body{
+            background-image: url(./images/pexels-veeterzy-303383.jpg);
+            height: 100dvh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .container > h1{
+            text-align: center;
+            color: rgb(197, 197, 197);
+            font-size: 50px;
+        }
+
+        .main-hands{
+            width: 500px;
+            height: 500px;
+            border: 3px solid white;
+            transform-origin: 50%;
+            border-radius: 50%;
+            backdrop-filter: blur(10px);
+            position: relative;
+        }
+
+        .seconds, .minutes, .hours{
+            position: absolute;
+            width: 10px;
+            height: 100px;
+            border: 2px solid;
+            left: 50%;
+            top: 50%;
+            transform-origin: top center;
+            box-shadow: 0 0 6px rgba(0, 0, 0, 0.822);
+            z-index: 200;
+        }
+
+        .hours{
+            color: brown;
+            border-radius: 10px;
+            height: 150px;
+            border-top: 6px solid;
+            border-top-width: 20px;
+        }
+        .minutes{
+            color: yellow;
+            height: 200px;
+            border-radius: 10px;
+            border-top: 6px solid;
+            border-top-width: 20px;
+        }
+        .seconds{
+            color: green;
+            width: 2px;
+            height: 205px;
+            border-radius: 10px;
+            z-index: 1000;
+        }
+
+        .ticks{
+            width: 2px;
+            height: 25px;
+            border: 2px solid white;
+            position: absolute;
+            left: 50%;
+            transform-origin: center 245px;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            font-weight: bold;
+        }
+
+        .divide5{
+            font-size: 100px;
+            color: yellow;
+            width: 5px;
+            position: absolute;
+        }
+
+        .center{
+            position: absolute;
+            top: 48%;
+            left: 49%;
+            border-radius: 50%;
+            width: 20px;
+            background-color: orange;
+            height: 20px;
+            z-index: 9000;
+            backdrop-filter: blur(10px);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Current Time</h1>
+        <div class="main-hands">
+            <span class="seconds"></span>
+            <span class="minutes"></span>
+            <span class="hours"></span>
+            <span class="center"></span>
+        </div>
+    </div>
+
+    <script>
+        const seconds = document.querySelector(".seconds")
+        const minutes = document.querySelector(".minutes")
+        const hours = document.querySelector(".hours")
+        const mainHands = document.querySelector(".main-hands")
+
+        for (let i=0; i < 60; i++){
+            const tickPoints = document.createElement("div")
+            tickPoints.classList.add('ticks')
+            if(i%5 === 0){
+                tickPoints.style.border = 'none'
+                tickPoints.style.fontSize = '30px'
+                tickPoints.textContent = `${i/5}`
+                tickPoints.style.lineHeight = '80px'
+                if(i ===0){
+                    tickPoints.textContent = `${12}`
+                }
+                tickPoints.classList.add("divide5")
+                tickPoints.style.height = '30px'
+            }
+            tickPoints.style.transform = `rotate(${i * 6}deg)`
+            mainHands.appendChild(tickPoints)
+        }
+        
+        function secondMovement(){
+            const date = new Date()
+            const rotation = date.getSeconds()*6
+            seconds.style.transform = `rotate(${rotation}deg)`
+            setInterval(() => {
+                const date = new Date()
+                const rotation = (date.getSeconds()*6) + 180
+                console.log(rotation)
+                seconds.style.transform = `rotate(${rotation}deg)`
+            }, 1000);
+        }
+        function minuteMovement(){
+            const date = new Date()
+            const rotation = (date.getMinutes() * 6 + (date.getSeconds() / 60) * 6 + 180) % 360;
+            minutes.style.transform = `rotate(${rotation}deg)`
+            setInterval(() => {
+            const date = new Date()
+            const rotation = (date.getMinutes() * 6 + (date.getSeconds() / 60) * 6 + 180) % 360;
+            minutes.style.transform = `rotate(${rotation}deg)`
+            }, 1000);
+        }
+        function hourMovement(){
+            const date = new Date()
+            const rotation = ((date.getHours() % 12) * 30 + (date.getMinutes() / 60) * 30 + (date.getSeconds() / 3600) * 30 + 180) % 360;
+            hours.style.transform = `rotate(${rotation}deg)`
+            setInterval(() => {
+            const date = new Date()
+            const rotation = ((date.getHours() % 12) * 30 + (date.getMinutes() / 60) * 30 + (date.getSeconds() / 3600) * 30 + 180) % 360;
+            hours.style.transform = `rotate(${rotation}deg)`
+            }, 1000);
+        }
+        secondMovement()
+        minuteMovement()
+        hourMovement()
+    </script>
+</body>
+</html>

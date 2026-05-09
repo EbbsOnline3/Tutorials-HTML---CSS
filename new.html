@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+
+    <style>
+        *{
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body{
+            background-color: black;
+            height: 100dvh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        .box{
+          
+            background-color: #706262;
+            /* transform: rotate(34deg); */
+        }
+        .container > h1{
+            text-align: center;
+            color: rgb(197, 197, 197);
+            font-size: 50px;
+        }
+
+        .main-hands{
+            width: 500px;
+            height: 500px;
+            border: 3px solid white;
+            transform-origin: 50%;
+            border-radius: 50%;
+            backdrop-filter: blur(10px);
+            position: relative;
+        }
+
+        .seconds, .minutes, .hours{
+            position: absolute;
+            width: 10px;
+            height: 100px;
+            border: 2px solid;
+            left: 50%;
+            bottom: 50%;
+            transform-origin: bottom center;
+            box-shadow: 0 0 6px rgba(0, 0, 0, 0.822);
+            z-index: 200;
+        }
+
+        .hours{
+            color: brown;
+            border-radius: 10px;
+            height: 150px;
+            border-top: 6px solid;
+            border-top-width: 20px;
+        }
+        .minutes{
+            color: yellow;
+            height: 200px;
+            border-radius: 10px;
+            border-top: 6px solid;
+            border-top-width: 20px;
+        }
+        .seconds{
+            color: green;
+            width: 2px;
+            height: 205px;
+            border-radius: 10px;
+            z-index: 888;
+        }
+        .ticks{
+            width: 2px;
+            height: 25px;
+            border: 2px solid white;
+            position: absolute;
+            left: 50%;
+            transform-origin: center 245px;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            font-weight: bold;
+        }
+
+        .divide5{
+            font-size: 100px;
+            color: yellow;
+            width: 5px;
+            position: absolute;
+        }
+
+        .center{
+            position: absolute;
+            top: 48%;
+            left: 49%;
+            border-radius: 50%;
+            width: 20px;
+            background-color: orange;
+            height: 20px;
+            z-index: 9000;
+            backdrop-filter: blur(10px);
+        }
+    </style>
+</head>
+<body>
+    <div class="box">
+        <h1>Current Time</h1>
+        <div class="main-hands">
+            <span class="seconds"></span>
+            <span class="minutes"></span>
+            <span class="hours"></span>
+            <span class="center"></span>
+        </div>
+        <div class="showw"></div>
+        <div class="showw2"></div>
+        <div class="showw3"></div>
+    </div>
+
+    <script>
+        const seconds = document.querySelector(".seconds")
+        const minutes = document.querySelector(".minutes")
+        const hours = document.querySelector(".hours")
+        const showw = document.querySelector(".showw")
+        const showw2 = document.querySelector(".showw2")
+        const showw3 = document.querySelector(".showw3")
+        const mainHands = document.querySelector(".main-hands")
+
+        for (let i=0; i < 60; i++){
+            const tickPoints = document.createElement("div")
+            tickPoints.classList.add('ticks')
+            if(i%5 === 0){
+                tickPoints.style.border = 'none'
+                tickPoints.style.fontSize = '30px'
+                tickPoints.textContent = `${i/5}`
+                tickPoints.style.lineHeight = '80px'
+                if(i ===0){
+                    tickPoints.textContent = `${12}`
+                }
+                tickPoints.classList.add("divide5")
+                tickPoints.style.height = '30px'
+            }
+            tickPoints.style.transform = `rotate(${i * 6}deg)`
+            mainHands.appendChild(tickPoints)
+        }
+
+        function secondsMovement(){
+                const date = new Date()
+                const timeInSec = date.getSeconds()
+                const secRotation = `${(timeInSec * 6)}`
+                showw.textContent = `${secRotation}`
+                seconds.style.transform = `rotate(${secRotation}deg)`
+            setInterval(()=>{
+                const date = new Date()
+                const timeInSec = date.getSeconds()
+                const secRotation = `${(timeInSec * 6)}`
+                showw.textContent = `${secRotation}`
+                seconds.style.transform = `rotate(${secRotation}deg)`
+            }, 1000)
+        }
+        secondsMovement()
+
+        function minuteMovement(){
+                const date = new Date()
+                const [timeInSec, timeInMin, timeInHour] = [date.getSeconds(), date.getMinutes(), date.getHours()]
+                const minRotation = `${(timeInMin * 6)}`
+                minutes.style.transform = `rotate(${minRotation}deg)`
+            setInterval(()=>{
+                const date = new Date()
+                const [timeInSec, timeInMin, timeInHour] = [date.getSeconds(), date.getMinutes(), date.getHours()]
+                const minRotation = (timeInMin * 6) + ((timeInSec/60)*6)%360
+                showw2.textContent = `${minRotation}`
+                minutes.style.transform = `rotate(${minRotation}deg)`
+            }, 1000)
+        }
+        minuteMovement()
+
+        function hourMovement(){
+                const date = new Date()
+                const [timeInSec, timeInMin, timeInHour] = [date.getSeconds(), date.getMinutes(), date.getHours()]
+                const hourRotation = ((timeInHour %12)*30) + (timeInMin / 60) *30 + ((timeInSec/3600)*30)%360
+                showw3.textContent = hourRotation
+                hours.style.transform = `rotate(${hourRotation}deg)`
+            setInterval(()=>{
+                const date = new Date()
+                const [timeInSec, timeInMin, timeInHour] = [date.getSeconds(), date.getMinutes(), date.getHours()]
+                const hourRotation = ((timeInHour %12)*30) + (timeInMin / 60) *30 + ((timeInSec/3600)*30)%360
+                showw3.textContent = hourRotation
+                hours.style.transform = `rotate(${hourRotation}deg)`
+            }, 1000)
+        }
+        hourMovement()
+    </script>
+</body>
+</html>

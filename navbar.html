@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: url(./images/pexels-veeterzy-303383.jpg);
+            background-repeat: no-repeat;
+            background-size: cover;
+            background-attachment: fixed;
+        }
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background-color: transparent;
+            backdrop-filter: blur(20px);
+            padding: 10px;
+            border-bottom: 2px solid #fafafa;
+            box-shadow: 5px 7px 15px rgba(0, 0, 0, 0.3);
+            height: 40px;
+        }
+        .logo a {
+            color: white;
+            text-decoration: none;
+            font-size: 24px;
+        }
+
+        .logo-img {
+            width: 40px;
+            width: clamp(30px, 5vw, 20px);
+            height: 40px;
+            vertical-align: middle;
+            filter: invert(1);
+        }
+        .menu-div ul {
+            list-style-type: none;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            opacity: 1 !important;
+        }
+        .menu-div ul li {
+            margin-left: 20px;
+            opacity: 1;
+        }
+        .menu-div ul li a:active {
+            color: yellow;
+        }
+        .menu-div ul li a {
+            color: white;
+            text-decoration: none;
+            font-size: 18px;
+            opacity: 1;
+        }
+        .menu-div ul li a:hover {
+            text-decoration: underline;
+        }
+        .menu-div .fa-bars {
+            display: none;
+        }
+        .menu-div .fa-x {
+            display: none;
+        }
+
+        .menu-div .show{
+            display: flex;
+            opacity: 1;
+        }
+
+        @media all and (max-width: 600px) {
+            .menu-div ul {
+                display: none;
+                position: absolute;
+                top: 62px;
+                left: 0;
+                right: 0;
+                background: transparent;
+                backdrop-filter: blur(10px);
+                flex-direction: column;
+                align-items: center;
+                transition: 0.3s ease-in-out;
+                border: 1px solid #ccc;
+                opacity: 0;
+            }
+
+            .menu-div ul li {
+                width: 100%;
+                height: 40px;
+                text-align: center;
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                text-align: center;
+                cursor: pointer;
+                transition: 0.3s;
+                margin-left: 0px;
+                border-bottom: 1px solid #ccc;
+            }
+            .menu-div ul li:hover {
+                background-color: #cccccc57;
+            }
+
+            .menu-div .fa-bars {
+                display: block;
+                color: white;
+                font-size: 24px;
+                cursor: pointer;
+                transition: 0.3s;
+            }
+            .menu-div .fa-x {
+                display: none;
+                color: white;
+                font-size: 24px;
+                cursor: pointer;
+                transition: 0.3s;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <div class="logo">
+            <a href="#home"><strong><i class="fa-regular fa-camera"></i>Ebbs_Studio</strong></a>
+        </div>
+        <div class="menu-div">
+            <ul class="ul">
+                <li><a href="">Home</a></li>
+                <li><a href="">About</a></li>
+                <li><a href="">Contact</a></li>
+                <li><a href="">Services</a></li>
+            </ul>
+            <i class="fa-solid fa-bars"></i>
+            <i class="fa-solid fa-x"></i>
+        </div>
+    </nav>
+
+    <script>
+        const menuIconOpen = document.querySelector('.menu-div .fa-bars');
+        const menuIconClose = document.querySelector('.menu-div .fa-x');
+        const menuList = document.querySelector('.menu-div ul');
+
+        menuIconOpen.addEventListener("click", ()=>{
+            menuList.classList.add("show");
+            menuIconOpen.style.display = "none";
+            menuIconClose.style.display = "block";
+        })
+        menuIconClose.addEventListener("click", ()=>{
+            menuList.classList.remove("show");
+            menuIconOpen.style.display = "block";
+            menuIconClose.style.display = "none";
+        })
+
+        window.addEventListener("resize", () => {
+            if (window.innerWidth > 600) {
+                menuList.classList.remove("show");
+                menuIconOpen.style.display = "none";
+                menuIconClose.style.display = "none";
+            } else {
+                menuIconOpen.style.display = "block";
+            }
+        });
+    </script>
+
+</body>
+</html>

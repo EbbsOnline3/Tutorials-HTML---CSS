@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Text-Effect</title>
+
+    <style>
+        *{
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body{
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background-color: black;
+            color: white;
+            font-family: sans-serif;
+        }
+
+        .effect, .use{
+            display: flex;
+            gap: 5px;
+            /* border: 2px solid red; */
+            width: 100%;
+            padding: 10px 5px;
+            justify-content: center;
+            align-items: center;
+            flex-wrap: wrap;
+            /* box-shadow: 0px 3px 5px, 4px 5px 4px rgba(223, 223, 223, 0.4) ; */
+        }
+
+        .div1, .div2, .div3, .div4, .div5, .div6{
+            background: linear-gradient(45deg, white, blue, red, yellow);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 80px;
+            font-weight: 1000;
+            padding: 10px;
+            cursor: pointer;
+            border-radius: 20pc;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .div1{
+            animation: div1 3s ease-in-out 0s infinite alternate forwards;
+        }
+        .div2{
+            animation: div1 3s ease-in-out 0.2s infinite alternate forwards;
+        }
+        .div3{
+            animation: div1 3s ease-in-out 0.4s infinite alternate forwards;
+        }
+        .div4{
+            animation: div1 3s ease-in-out 0.6s infinite alternate forwards;
+        }
+        .div5{
+            animation: div1 3s ease-in-out 0.8s infinite alternate forwards;
+        }
+        .div6{
+            animation: div1 3s ease-in-out 1s infinite alternate forwards;
+        }
+
+        .div1:hover{
+            animation: div1 3s ease-in-out 0.6s infinite alternate forwards;
+            background: linear-gradient(20deg, red, orange, yellow, green, blue, indigo, violet);
+            background-clip: text;
+        }
+        .div2:hover{
+            animation: div1 3s ease-in-out 0.8s infinite alternate forwards;
+            background: linear-gradient(20deg, purple, #ff6347, #0808ff);
+            background-clip: text;
+        }
+        .div3:hover{
+            animation: div1 3s ease-in-out 1s infinite alternate forwards;
+            background: linear-gradient(20deg, gold, purple, rgb(0, 238, 0), orange);
+            background-clip: text;
+        }
+        .div4:hover{
+            animation: div1 3s ease-in-out 1.6s infinite alternate forwards;
+            background: linear-gradient(20deg, red, orange, yellow, green, blue, indigo, violet);
+            background-clip: text;
+        }
+        .div5:hover{
+            animation: div1 3s ease-in-out 1.8s infinite alternate forwards;
+            background: linear-gradient(20deg, red, orange, yellow, green, blue, indigo, violet);
+            background-clip: text;
+        }
+        .div6:hover{
+            animation: div1 3s ease-in-out 2s infinite alternate forwards;
+            background: linear-gradient(20deg, red, orange, yellow, green, blue, indigo, violet);
+            background-clip: text;
+        }
+
+        @keyframes div1 {
+            0%{
+                transform: translateY(0);
+            }
+            /* 25%{
+                transform: translateY(6px);
+            } */
+            50%{
+                transform: translateY(-16px);
+            }
+            75%{
+                transform: translateY(6px) scale(1.1);
+            }
+            100%{
+                transform: translateY(0px);
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="use">
+            <div><p class="div1">U</p></div>
+            <div><p class="div2">S</p></div>
+            <div><p class="div3">E</p></div>
+        </div>
+        <div class="effect">
+            <div><p class="div1">E</p></div>
+            <div><p class="div2">F</p></div>
+            <div><p class="div3">F</p></div>
+            <div><p class="div4">E</p></div>
+            <div><p class="div5">C</p></div>
+            <div><p class="div6">T</p></div>
+        </div>
+    </div>
+</body>
+</html>

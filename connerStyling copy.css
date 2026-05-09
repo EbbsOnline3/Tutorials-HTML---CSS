@@ -1,0 +1,132 @@
+*{
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body{
+  background-color: #333;
+  display: flex;
+  justify-content: flex-end;
+  align-items: flex-end;
+  height: 100dvh;
+  color: white;
+  flex-direction: column;
+  gap: 30px;
+}
+
+.object{
+  width: 250px;
+  height: 200px;
+  background-color: gold;
+  anchor-name:  --object;
+  transition: .4s;
+  border-radius: 5px;
+}
+
+.object:hover{
+  corner-top-right-shape: scoop;
+  /* corner-top-left-shape: notch; */
+  border-radius: 10px 35px 0 0;
+
+}
+
+.object::before{
+  scale: 0;
+  content: '✌️';
+  background-color: blueviolet;
+  width: 50px;
+  height: 50px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border-radius: 50%;
+  font-size: 25px;
+  position: absolute;
+  position-anchor: --object;
+  position-area: top right;
+  transform: translate(-50%, 50%);
+  transition: .4s;
+}
+.object::after{
+  content: '';
+  position: absolute;
+  position-anchor: --object;
+  background-color: transparent;
+  width: 50px;
+  height: 50px;
+  font-size: 25px;
+  top: anchor(top);
+  right: anchor(right);
+  display: none;
+}
+
+.object:hover::before{
+  scale: 1;
+  cursor: pointer;
+}
+.object:hover::after{
+  display: flex;
+  cursor: pointer;
+}
+
+#menu{
+  width: max-content;
+  background-color: rgb(234, 247, 242);
+  text-decoration: none;
+  color: wheat;
+  text-align: center;
+  position: absolute;
+  position-anchor: --menu-btn;
+  top: anchor(bottom);
+  left: anchor(left);
+  position-try-fallbacks: --bottom-right, --bottom-left, --up-left, --up-right;
+}
+
+#menu a{
+  text-decoration: none;
+  color: #333;
+  font-weight: bold;
+  padding: 7px 24px;
+}
+#menu a:hover{
+  background-color: aquamarine;
+}
+
+#menu:popover-open{
+  display: grid;
+}
+
+#menu:nth-child(4){
+  border-bottom: none;
+}
+
+.menu-btn{
+  padding: 10px 15px;
+  color: blue;
+  font-size: large;
+  font-weight: bold;
+  cursor: pointer;
+  anchor-name: --menu-btn;
+}
+
+@position-try --bottom-right{
+  inset: unset;
+  top: anchor(bottom);
+  left: anchor(left);
+}
+@position-try --bottom-left{
+  inset: unset;
+  top: anchor(bottom);
+  right: anchor(right);
+}
+@position-try --up-left{
+  inset: unset;
+  top: anchor(top);
+  left: anchor(left);
+}
+@position-try --up-right{
+  inset: unset;
+  bottom: anchor(top);
+  right: anchor(right);
+}

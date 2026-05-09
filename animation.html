@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Animation</title>
+
+    <style>
+        *{
+            padding: 0;
+            margin: 0;
+            box-sizing: border-box;
+            font-family: sans-serif;
+        }
+
+        body{
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background-color: black;
+            color: white;
+        }
+
+        .use, .effects{
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .div1, .div2, .div3, .div4, .div5, .div6{
+            display: flex;
+            padding: 5px 2px;
+            font-size: 70px;
+            font-weight: 1000;
+            background: linear-gradient(20deg, red, orange, yellow, indigo);
+            background-clip: text;
+            color: transparent;
+            transition: 0.3s;
+        }
+
+        .div1{
+            animation: div1 3s ease-in-out 0s infinite alternate forwards;
+        }
+        .div1:hover{
+            animation: div1 3s ease-in-out 0s infinite alternate forwards;
+            background: linear-gradient(15deg, red, blue, purple);
+            background-clip: text;
+        }
+        .div2{
+            animation: div1 3s ease-in-out 0.3s infinite alternate forwards;
+        }
+        .div3{
+            animation: div1 3s ease-in-out 0.6s infinite alternate forwards;
+        }
+        .div4{
+            animation: div1 3s ease-in-out 0.9s infinite alternate forwards;
+        }
+        .div5{
+            animation: div1 3s ease-in-out 1.2s infinite alternate forwards;
+        }
+        .div6{
+            animation: div1 3s ease-in-out 1.5s infinite alternate forwards;
+        }
+
+        @keyframes div1 {
+            0%{
+                transform: translateY(0);
+            }
+            50%{
+                transform: translateY(10px) scale(1.1);
+            }
+            100%{
+                transform: translateY(0);
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="use">
+            <div class="div1">U</div>
+            <div class="div2">S</div>
+            <div class="div3">E</div>
+        </div>
+        <div class="effects">
+            <div class="div1">E</div>
+            <div class="div2">F</div>
+            <div class="div3">F</div>
+            <div class="div4">E</div>
+            <div class="div5">C</div>
+            <div class="div6">T</div>
+        </div>
+    </div>
+</body>
+</html>
